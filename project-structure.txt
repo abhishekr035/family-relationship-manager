@@ -1,0 +1,395 @@
+﻿PROJECT STRUCTURE: D:\FamilyRelationshipManager\family-relationship-manager
+
++-- .github
+|   \-- modernize
+|       \-- java-upgrade
+|           +-- hooks
+|           |   \-- scripts
+|           |       +-- recordToolUse.ps1
+|           |       \-- recordToolUse.sh
+|           \-- .gitignore
++-- backend
+|   +-- .mvn
+|   |   \-- wrapper
+|   |       \-- maven-wrapper.properties
+|   +-- scripts
+|   |   +-- run-dev.ps1
+|   |   \-- run-tests.ps1
+|   +-- src
+|   |   +-- main
+|   |   |   +-- java
+|   |   |   |   \-- com
+|   |   |   |       \-- familymanager
+|   |   |   |           +-- common
+|   |   |   |           |   +-- exception
+|   |   |   |           |   |   +-- BadRequestException.java
+|   |   |   |           |   |   +-- ConflictException.java
+|   |   |   |           |   |   +-- GlobalExceptionHandler.java
+|   |   |   |           |   |   +-- ResourceNotFoundException.java
+|   |   |   |           |   |   \-- UnauthorizedException.java
+|   |   |   |           |   +-- response
+|   |   |   |           |   |   +-- ApiResponse.java
+|   |   |   |           |   |   \-- ErrorResponse.java
+|   |   |   |           |   \-- validation
+|   |   |   |           |       +-- DateRangeValidator.java
+|   |   |   |           |       \-- ValidDateRange.java
+|   |   |   |           +-- config
+|   |   |   |           |   +-- ApplicationConfig.java
+|   |   |   |           |   +-- CorsConfig.java
+|   |   |   |           |   +-- JacksonConfig.java
+|   |   |   |           |   \-- OpenApiConfig.java
+|   |   |   |           +-- modules
+|   |   |   |           |   +-- auth
+|   |   |   |           |   |   +-- controller
+|   |   |   |           |   |   |   \-- AuthController.java
+|   |   |   |           |   |   +-- dto
+|   |   |   |           |   |   |   +-- request
+|   |   |   |           |   |   |   |   +-- LoginRequest.java
+|   |   |   |           |   |   |   |   \-- RegisterRequest.java
+|   |   |   |           |   |   |   \-- response
+|   |   |   |           |   |   |       +-- AuthResponse.java
+|   |   |   |           |   |   |       \-- UserResponse.java
+|   |   |   |           |   |   +-- mapper
+|   |   |   |           |   |   |   \-- AuthMapper.java
+|   |   |   |           |   |   \-- service
+|   |   |   |           |   |       +-- impl
+|   |   |   |           |   |       |   \-- AuthServiceImpl.java
+|   |   |   |           |   |       \-- AuthService.java
+|   |   |   |           |   +-- familymember
+|   |   |   |           |   |   +-- controller
+|   |   |   |           |   |   |   +-- AddRelativeController.java
+|   |   |   |           |   |   |   \-- FamilyMemberController.java
+|   |   |   |           |   |   +-- dto
+|   |   |   |           |   |   |   +-- request
+|   |   |   |           |   |   |   |   +-- AddRelativeRequest.java
+|   |   |   |           |   |   |   |   +-- CreateFamilyMemberRequest.java
+|   |   |   |           |   |   |   |   \-- UpdateFamilyMemberRequest.java
+|   |   |   |           |   |   |   \-- response
+|   |   |   |           |   |   |       +-- AddRelativeResponse.java
+|   |   |   |           |   |   |       \-- FamilyMemberResponse.java
+|   |   |   |           |   |   +-- entity
+|   |   |   |           |   |   |   \-- FamilyMember.java
+|   |   |   |           |   |   +-- enums
+|   |   |   |           |   |   |   +-- Gender.java
+|   |   |   |           |   |   |   +-- LivingStatus.java
+|   |   |   |           |   |   |   \-- RelativeType.java
+|   |   |   |           |   |   +-- mapper
+|   |   |   |           |   |   |   \-- FamilyMemberMapper.java
+|   |   |   |           |   |   +-- repository
+|   |   |   |           |   |   |   \-- FamilyMemberRepository.java
+|   |   |   |           |   |   \-- service
+|   |   |   |           |   |       +-- impl
+|   |   |   |           |   |       |   +-- AddRelativeServiceImpl.java
+|   |   |   |           |   |       |   \-- FamilyMemberServiceImpl.java
+|   |   |   |           |   |       +-- AddRelativeService.java
+|   |   |   |           |   |       \-- FamilyMemberService.java
+|   |   |   |           |   +-- familytree
+|   |   |   |           |   |   +-- controller
+|   |   |   |           |   |   |   \-- FamilyTreeController.java
+|   |   |   |           |   |   +-- dto
+|   |   |   |           |   |   |   +-- FamilyTreeNodeResponse.java
+|   |   |   |           |   |   |   \-- FamilyTreeResponse.java
+|   |   |   |           |   |   \-- service
+|   |   |   |           |   |       \-- FamilyTreeService.java
+|   |   |   |           |   +-- kinship
+|   |   |   |           |   |   +-- controller
+|   |   |   |           |   |   |   \-- KinshipController.java
+|   |   |   |           |   |   +-- dto
+|   |   |   |           |   |   |   \-- KinshipResult.java
+|   |   |   |           |   |   +-- engine
+|   |   |   |           |   |   |   \-- KinshipEngine.java
+|   |   |   |           |   |   +-- enums
+|   |   |   |           |   |   |   \-- KinshipType.java
+|   |   |   |           |   |   +-- rules
+|   |   |   |           |   |   |   \-- KinshipRules.java
+|   |   |   |           |   |   \-- service
+|   |   |   |           |   |       \-- KinshipService.java
+|   |   |   |           |   +-- marriage
+|   |   |   |           |   |   +-- controller
+|   |   |   |           |   |   |   \-- MarriageController.java
+|   |   |   |           |   |   +-- dto
+|   |   |   |           |   |   |   +-- request
+|   |   |   |           |   |   |   |   +-- CreateMarriageRequest.java
+|   |   |   |           |   |   |   |   \-- UpdateMarriageRequest.java
+|   |   |   |           |   |   |   \-- response
+|   |   |   |           |   |   |       \-- MarriageResponse.java
+|   |   |   |           |   |   +-- entity
+|   |   |   |           |   |   |   \-- Marriage.java
+|   |   |   |           |   |   +-- enums
+|   |   |   |           |   |   |   \-- MarriageStatus.java
+|   |   |   |           |   |   +-- mapper
+|   |   |   |           |   |   |   \-- MarriageMapper.java
+|   |   |   |           |   |   +-- repository
+|   |   |   |           |   |   |   \-- MarriageRepository.java
+|   |   |   |           |   |   \-- service
+|   |   |   |           |   |       +-- impl
+|   |   |   |           |   |       |   \-- MarriageServiceImpl.java
+|   |   |   |           |   |       \-- MarriageService.java
+|   |   |   |           |   +-- media
+|   |   |   |           |   |   +-- controller
+|   |   |   |           |   |   |   \-- MediaController.java
+|   |   |   |           |   |   +-- dto
+|   |   |   |           |   |   |   +-- MediaDownload.java
+|   |   |   |           |   |   |   \-- MediaResponse.java
+|   |   |   |           |   |   +-- entity
+|   |   |   |           |   |   |   \-- MediaFile.java
+|   |   |   |           |   |   +-- enums
+|   |   |   |           |   |   |   \-- MediaCategory.java
+|   |   |   |           |   |   +-- repository
+|   |   |   |           |   |   |   \-- MediaRepository.java
+|   |   |   |           |   |   \-- service
+|   |   |   |           |   |       +-- impl
+|   |   |   |           |   |       |   \-- MediaServiceImpl.java
+|   |   |   |           |   |       +-- storage
+|   |   |   |           |   |       |   +-- LocalMediaStorageService.java
+|   |   |   |           |   |       |   \-- MediaStorageService.java
+|   |   |   |           |   |       \-- MediaService.java
+|   |   |   |           |   +-- relationship
+|   |   |   |           |   |   +-- controller
+|   |   |   |           |   |   |   \-- RelationshipController.java
+|   |   |   |           |   |   +-- dto
+|   |   |   |           |   |   |   +-- request
+|   |   |   |           |   |   |   |   +-- CreateRelationshipRequest.java
+|   |   |   |           |   |   |   |   \-- UpdateRelationshipRequest.java
+|   |   |   |           |   |   |   \-- response
+|   |   |   |           |   |   |       \-- RelationshipResponse.java
+|   |   |   |           |   |   +-- entity
+|   |   |   |           |   |   |   \-- Relationship.java
+|   |   |   |           |   |   +-- enums
+|   |   |   |           |   |   |   +-- ParentageType.java
+|   |   |   |           |   |   |   \-- RelationshipType.java
+|   |   |   |           |   |   +-- mapper
+|   |   |   |           |   |   |   \-- RelationshipMapper.java
+|   |   |   |           |   |   +-- repository
+|   |   |   |           |   |   |   \-- RelationshipRepository.java
+|   |   |   |           |   |   \-- service
+|   |   |   |           |   |       +-- impl
+|   |   |   |           |   |       |   \-- RelationshipServiceImpl.java
+|   |   |   |           |   |       \-- RelationshipService.java
+|   |   |   |           |   \-- user
+|   |   |   |           |       +-- controller
+|   |   |   |           |       |   \-- UserController.java
+|   |   |   |           |       +-- dto
+|   |   |   |           |       |   +-- request
+|   |   |   |           |       |   |   \-- UpdateUserRequest.java
+|   |   |   |           |       |   \-- response
+|   |   |   |           |       |       \-- UserProfileResponse.java
+|   |   |   |           |       +-- entity
+|   |   |   |           |       |   \-- User.java
+|   |   |   |           |       +-- mapper
+|   |   |   |           |       |   \-- UserMapper.java
+|   |   |   |           |       +-- repository
+|   |   |   |           |       |   \-- UserRepository.java
+|   |   |   |           |       \-- service
+|   |   |   |           |           +-- impl
+|   |   |   |           |           |   \-- UserServiceImpl.java
+|   |   |   |           |           \-- UserService.java
+|   |   |   |           +-- security
+|   |   |   |           |   +-- CurrentUserService.java
+|   |   |   |           |   +-- CustomUserDetails.java
+|   |   |   |           |   +-- CustomUserDetailsService.java
+|   |   |   |           |   +-- JwtAuthenticationFilter.java
+|   |   |   |           |   +-- JwtService.java
+|   |   |   |           |   +-- RestAuthenticationEntryPoint.java
+|   |   |   |           |   \-- SecurityConfig.java
+|   |   |   |           \-- FamilyManagerApplication.java
+|   |   |   \-- resources
+|   |   |       +-- db
+|   |   |       |   \-- migration
+|   |   |       |       +-- V1__create_users_table.sql
+|   |   |       |       +-- V2__create_family_members_table.sql
+|   |   |       |       +-- V3__create_relationships_table.sql
+|   |   |       |       +-- V4__create_marriages_table.sql
+|   |   |       |       +-- V5__create_media_files_table.sql
+|   |   |       |       +-- V6__add_indexes_and_constraints.sql
+|   |   |       |       +-- V7__add_family_member_soft_delete.sql
+|   |   |       |       \-- V8__add_current_profile_photo.sql
+|   |   |       +-- static
+|   |   |       +-- templates
+|   |   |       +-- application.properties
+|   |   |       +-- application-dev.properties
+|   |   |       +-- application-prod.properties
+|   |   |       \-- application-staging.properties
+|   |   \-- test
+|   |       +-- java
+|   |       |   \-- com
+|   |       |       \-- familymanager
+|   |       |           +-- auth
+|   |       |           |   +-- controller
+|   |       |           |   |   \-- AuthControllerTest.java
+|   |       |           |   \-- service
+|   |       |           |       \-- impl
+|   |       |           |           \-- AuthServiceImplTest.java
+|   |       |           +-- familymember
+|   |       |           |   +-- controller
+|   |       |           |   |   +-- AddRelativeControllerTest.java
+|   |       |           |   |   \-- FamilyMemberControllerTest.java
+|   |       |           |   \-- service
+|   |       |           |       \-- impl
+|   |       |           |           +-- AddRelativeServiceImplTest.java
+|   |       |           |           \-- FamilyMemberServiceImplTest.java
+|   |       |           +-- familytree
+|   |       |           |   +-- controller
+|   |       |           |   |   \-- FamilyTreeControllerTest.java
+|   |       |           |   \-- service
+|   |       |           |       \-- FamilyTreeServiceTest.java
+|   |       |           +-- kinship
+|   |       |           |   +-- controller
+|   |       |           |   |   \-- KinshipControllerTest.java
+|   |       |           |   +-- engine
+|   |       |           |   |   \-- KinshipEngineTest.java
+|   |       |           |   \-- service
+|   |       |           |       \-- KinshipServiceTest.java
+|   |       |           +-- marriage
+|   |       |           |   +-- controller
+|   |       |           |   |   \-- MarriageControllerTest.java
+|   |       |           |   \-- service
+|   |       |           |       \-- impl
+|   |       |           |           \-- MarriageServiceImplTest.java
+|   |       |           +-- media
+|   |       |           |   +-- controller
+|   |       |           |   |   \-- MediaControllerTest.java
+|   |       |           |   \-- service
+|   |       |           |       +-- impl
+|   |       |           |       |   \-- MediaServiceImplTest.java
+|   |       |           |       \-- storage
+|   |       |           |           \-- LocalMediaStorageServiceTest.java
+|   |       |           +-- relationship
+|   |       |           |   +-- controller
+|   |       |           |   |   \-- RelationshipControllerTest.java
+|   |       |           |   \-- service
+|   |       |           |       \-- impl
+|   |       |           |           \-- RelationshipServiceImplTest.java
+|   |       |           +-- user
+|   |       |           |   +-- controller
+|   |       |           |   |   \-- UserControllerTest.java
+|   |       |           |   \-- service
+|   |       |           |       \-- impl
+|   |       |           |           \-- UserServiceImplTest.java
+|   |       |           \-- FamilyManagerApiApplicationTests.java
+|   |       \-- resources
+|   |           \-- application-test.properties
+|   +-- storage
+|   |   \-- media
+|   |       +-- 01090d33-3ec2-4027-a695-c5c338809510
+|   |       \-- ca6bcb1a-6170-4ec7-8ffb-8d463f2f1714
+|   +-- .dockerignore
+|   +-- .env.example
+|   +-- .gitattributes
+|   +-- .gitignore
+|   +-- Dockerfile
+|   +-- HELP.md
+|   +-- mvnw
+|   +-- mvnw.cmd
+|   \-- pom.xml
++-- docs
+|   +-- api
+|   +-- architecture
+|   +-- database
+|   +-- deployment
+|   +-- development
+|   +-- PROJECT_PROGRESS.md
+|   \-- README.md
++-- frontend
+|   +-- public
+|   |   +-- favicon.svg
+|   |   \-- icons.svg
+|   +-- src
+|   |   +-- app
+|   |   |   +-- theme
+|   |   |   |   +-- theme-context.ts
+|   |   |   |   +-- ThemeProvider.tsx
+|   |   |   |   \-- useTheme.ts
+|   |   |   \-- router.tsx
+|   |   +-- assets
+|   |   |   +-- hero.png
+|   |   |   +-- react.svg
+|   |   |   \-- vite.svg
+|   |   +-- components
+|   |   +-- features
+|   |   |   +-- auth
+|   |   |   |   +-- context
+|   |   |   |   |   +-- AuthContext.tsx
+|   |   |   |   |   +-- AuthContextDefinition.ts
+|   |   |   |   |   \-- useAuth.ts
+|   |   |   |   +-- pages
+|   |   |   |   |   +-- AuthPages.css
+|   |   |   |   |   +-- LoginPage.tsx
+|   |   |   |   |   \-- RegisterPage.tsx
+|   |   |   |   +-- routes
+|   |   |   |   |   +-- ProtectedRoute.tsx
+|   |   |   |   |   \-- PublicOnlyRoute.tsx
+|   |   |   |   +-- services
+|   |   |   |   |   +-- authService.ts
+|   |   |   |   |   \-- tokenStorage.ts
+|   |   |   |   \-- types
+|   |   |   |       \-- auth.ts
+|   |   |   +-- dashboard
+|   |   |   |   \-- pages
+|   |   |   |       +-- DashboardPage.css
+|   |   |   |       \-- DashboardPage.tsx
+|   |   |   \-- familymember
+|   |   |       +-- components
+|   |   |       |   +-- ConnectFamilyMemberDialog.css
+|   |   |       |   \-- ConnectFamilyMemberDialog.tsx
+|   |   |       +-- hooks
+|   |   |       |   +-- useFamilyMembers.ts
+|   |   |       |   +-- useFamilyTree.ts
+|   |   |       |   +-- useRelationships.ts
+|   |   |       |   \-- useSelfProfile.ts
+|   |   |       +-- pages
+|   |   |       |   +-- AddFamilyMemberPage.css
+|   |   |       |   +-- AddFamilyMemberPage.tsx
+|   |   |       |   +-- FamilyMembersPage.css
+|   |   |       |   +-- FamilyMembersPage.tsx
+|   |   |       |   +-- FamilyTreePage.css
+|   |   |       |   +-- FamilyTreePage.tsx
+|   |   |       |   +-- RelationshipsPage.tsx
+|   |   |       |   +-- SelfProfilePage.css
+|   |   |       |   \-- SelfProfilePage.tsx
+|   |   |       +-- services
+|   |   |       |   +-- familyMemberService.ts
+|   |   |       |   +-- familyTreeService.ts
+|   |   |       |   +-- relationshipService.ts
+|   |   |       |   \-- relativeService.ts
+|   |   |       \-- types
+|   |   |           +-- familyMember.ts
+|   |   |           +-- familyTree.ts
+|   |   |           \-- relative.ts
+|   |   +-- hooks
+|   |   +-- layouts
+|   |   |   +-- AppLayout.css
+|   |   |   \-- AppLayout.tsx
+|   |   +-- routes
+|   |   +-- services
+|   |   |   \-- api.ts
+|   |   +-- styles
+|   |   |   +-- globals.css
+|   |   |   \-- tokens.css
+|   |   +-- types
+|   |   |   \-- api.ts
+|   |   +-- utils
+|   |   +-- App.css
+|   |   +-- App.tsx
+|   |   +-- index.css
+|   |   \-- main.tsx
+|   +-- .gitignore
+|   +-- .oxlintrc.json
+|   +-- index.html
+|   +-- package.json
+|   +-- package-lock.json
+|   +-- README.md
+|   +-- tsconfig.app.json
+|   +-- tsconfig.json
+|   +-- tsconfig.node.json
+|   \-- vite.config.ts
+\-- infrastructure
+    +-- docker
+    |   +-- backend
+    |   \-- postgres
+    +-- environments
+    |   +-- dev
+    |   +-- prod
+    |   \-- staging
+    \-- scripts
+

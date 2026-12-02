@@ -1,0 +1,95 @@
+/*
+ * Family Relationship Manager — design tokens
+ * Warm, welcoming palette with light and dark themes.
+ */
+
+:root,
+:root[data-theme="light"] {
+  color-scheme: light;
+
+  --color-bg: #f7f5ef;
+  --color-surface: #fffdf9;
+  --color-surface-muted: #f0eee7;
+  --color-surface-raised: #ffffff;
+  --color-text: #29342c;
+  --color-text-muted: #77786f;
+  --color-text-subtle: #96968c;
+  --color-primary: #496b57;
+  --color-primary-hover: #3b5947;
+  --color-primary-soft: #e8efe8;
+  --color-accent: #bd795b;
+  --color-accent-soft: #f6ebe4;
+  --color-border: #e7e3d9;
+  --color-border-strong: #d5d0c4;
+  --color-success: #397451;
+  --color-warning: #a66b25;
+  --color-danger: #b84f4b;
+  --color-overlay: rgb(34 39 33 / 42%);
+
+  --shadow-sm: 0 1px 2px rgb(40 45 36 / 5%);
+  --shadow-md: 0 8px 24px rgb(40 45 36 / 8%);
+  --shadow-lg: 0 18px 48px rgb(40 45 36 / 12%);
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  --color-bg: #171f1a;
+  --color-surface: #202a23;
+  --color-surface-muted: #28332b;
+  --color-surface-raised: #2d3930;
+  --color-text: #f0efe8;
+  --color-text-muted: #b4b9ae;
+  --color-text-subtle: #929b90;
+  --color-primary: #91b397;
+  --color-primary-hover: #a6c5aa;
+  --color-primary-soft: #2c4032;
+  --color-accent: #e0a080;
+  --color-accent-soft: #49352d;
+  --color-border: #354138;
+  --color-border-strong: #48564b;
+  --color-success: #8bc49a;
+  --color-warning: #e4b36c;
+  --color-danger: #e58d86;
+  --color-overlay: rgb(0 0 0 / 62%);
+
+  --shadow-sm: 0 1px 2px rgb(0 0 0 / 16%);
+  --shadow-md: 0 8px 24px rgb(0 0 0 / 20%);
+  --shadow-lg: 0 18px 48px rgb(0 0 0 / 30%);
+}
+
+:root {
+  /* Typography */
+  --font-body:
+    Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
+    "Segoe UI", sans-serif;
+  --font-heading: Georgia, "Times New Roman", serif;
+  --font-mono: "Cascadia Code", Consolas, monospace;
+
+  /* Spacing */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+
+  /* Shape */
+  --radius-sm: 0.5rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 1rem;
+  --radius-xl: 1.25rem;
+  --radius-pill: 999px;
+
+  /* Layout */
+  --content-max-width: 1440px;
+  --sidebar-width: 264px;
+  --header-height: 72px;
+
+  /* Motion */
+  --transition-fast: 140ms ease;
+  --transition-normal: 220ms ease;
+}
